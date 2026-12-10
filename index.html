@@ -1482,7 +1482,7 @@
   <div class="rate-section">
     <div class="rate-display">
       <div>Remittance: <b id="remitRateDisplay">3.020</b></div>
-      <div>Caj: <b id="remitChargeDisplay">$2.00</b></div>
+      <div>Caj: <b id="remitChargeDisplay">BND 2.00</b></div>
     </div>
     <div style="margin-top:12px;text-align:center;">
       <button class="btn-outline" onclick="toggleEdit()">✎ Kemaskini Kadar</button>
@@ -1507,7 +1507,7 @@
       <div id="adminRateStep" style="display:none;">
         <div class="edit-grid">
           <div class="edit-field"><label>Remittance</label><input type="number" id="inputRemitRate" step="0.001"/></div>
-          <div class="edit-field"><label>Caj (BND$)</label><input type="number" id="inputRemitCharge" step="0.01"/></div>
+          <div class="edit-field"><label>Caj (BND)</label><input type="number" id="inputRemitCharge" step="0.01"/></div>
         </div>
         <button class="btn-gold" onclick="saveRatesToGitHub()">💾 Simpan &amp; Sebar →</button>
         <div id="adminSaveStatus" style="font-size:12px;margin-top:10px;line-height:1.6;"></div>
@@ -1555,7 +1555,7 @@
       <div class="divider"></div>
       <div class="calc-card-title">💰 Bajet</div>
       <div class="currency-toggle">
-        <button class="currency-btn active" id="cBtnBND" onclick="setCurrency('BND')">$ BND</button>
+        <button class="currency-btn active" id="cBtnBND" onclick="setCurrency('BND')">BND</button>
         <button class="currency-btn" id="cBtnRM" onclick="setCurrency('RM')">RM</button>
       </div>
       <div class="field">
@@ -1638,7 +1638,7 @@
       <div class="ef-panel" id="efPanel" style="display:none;">
         <div class="ef-title">🧮 Kira Dana Kecemasan Anda</div>
         <div class="ef-row">
-          <label>Pendapatan bulanan (BND$)</label>
+          <label>Pendapatan bulanan (BND)</label>
           <input type="number" id="efSalary" placeholder="Contoh: 1500" min="1" step="1" oninput="calcEF()"/>
         </div>
         <div class="ef-row">
@@ -1782,7 +1782,7 @@ function floor2(num){
   function fmtRM(val) { return 'RM ' + Number(val).toLocaleString('en-MY'); }
 
   function fmtBND(val) {
-    return '$ ' + parseFloat(val).toLocaleString('en-BN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    return 'BND ' + parseFloat(val).toLocaleString('en-BN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   }
 
   function toggleEdit() {
@@ -1840,7 +1840,7 @@ function floor2(num){
       CONFIG.remitRate = r;
       CONFIG.remitCharge = c;
       document.getElementById('remitRateDisplay').textContent = r.toFixed(3);
-      document.getElementById('remitChargeDisplay').textContent = '$' + c.toFixed(2);
+      document.getElementById('remitChargeDisplay').textContent = 'BND ' + c.toFixed(2);
       renderPrices();
 
       statusEl.style.color = 'var(--green)';
@@ -1923,7 +1923,7 @@ function floor2(num){
         if (rates.remitRate) CONFIG.remitRate = rates.remitRate;
         if (rates.remitCharge !== undefined) CONFIG.remitCharge = rates.remitCharge;
         document.getElementById('remitRateDisplay').textContent = CONFIG.remitRate.toFixed(3);
-        document.getElementById('remitChargeDisplay').textContent = '$' + CONFIG.remitCharge.toFixed(2);
+        document.getElementById('remitChargeDisplay').textContent = 'BND ' + CONFIG.remitCharge.toFixed(2);
       }
     } catch (e) { /* use SETTINGS fallback */ }
 
@@ -2014,7 +2014,7 @@ function floor2(num){
             <div>
               <div class="price-col-label">PG Jual</div>
               <div class="price-rm sell">${fmtRM(b.sell)}</div>
-              <div class="price-bnd">≈ <b>BND ${fmtBND(toBND(b.sell))}</b></div>
+              <div class="price-bnd">≈ <b>${fmtBND(toBND(b.sell))}</b></div>
             </div>
             <div>
               <div class="price-col-label">PG Beli</div>
@@ -2024,7 +2024,7 @@ function floor2(num){
           <div class="price-row-fees">
             ${b.ship > 0 ? `<div class="fee-chip ship">🚚 Shipping <span>+${fmtRM(b.ship)}</span></div>` : `<div class="fee-chip ship" style="border-color:#3a4030;"><span style="color:#7a9a70;">🚚 By Appointment</span></div>`}
             <div class="fee-chip prem">⭐ Premium SS <span>+${fmtRM(b.prem)}</span></div>
-            <div class="fee-chip total-jual">💰 Total Jual <span>≈ BND ${fmtBND(toBND(totalSell))}</span></div>
+            <div class="fee-chip total-jual">💰 Total Jual <span>≈ ${fmtBND(toBND(totalSell))}</span></div>
           </div>
         </div>
       `;
@@ -2048,7 +2048,7 @@ function floor2(num){
             <div>
               <div class="price-col-label">PG Jual</div>
               <div class="price-rm sell">${fmtRM(b.sell)}</div>
-              <div class="price-bnd">≈ <b>BND ${fmtBND(toBND(b.sell))}</b></div>
+              <div class="price-bnd">≈ <b>${fmtBND(toBND(b.sell))}</b></div>
             </div>
             <div>
               <div class="price-col-label">PG Beli</div>
@@ -2058,7 +2058,7 @@ function floor2(num){
           <div class="price-row-fees">
             ${b.ship > 0 ? `<div class="fee-chip ship">🚚 Shipping <span>+${fmtRM(b.ship)}</span></div>` : `<div class="fee-chip ship" style="border-color:#3a4030;"><span style="color:#7a9a70;">🚚 By Appointment</span></div>`}
             <div class="fee-chip prem">⭐ Premium SS <span>+${fmtRM(b.prem)}</span></div>
-            <div class="fee-chip total-jual">💰 Total Jual <span>≈ BND ${fmtBND(toBND(totalSell))}</span></div>
+            <div class="fee-chip total-jual">💰 Total Jual <span>≈ ${fmtBND(toBND(totalSell))}</span></div>
           </div>
         </div>
       `;
@@ -2090,7 +2090,7 @@ function floor2(num){
   }
 
   function fmtBNDc(val) {
-    return '$ ' + parseFloat(val).toLocaleString('en-BN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    return 'BND ' + parseFloat(val).toLocaleString('en-BN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   }
 
   function calcCompare() {
@@ -2228,7 +2228,7 @@ function floor2(num){
       return;
     }
     const total = salary * months;
-    document.getElementById('efResultVal').textContent = '$ ' + total.toLocaleString('en-BN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    document.getElementById('efResultVal').textContent = 'BND ' + total.toLocaleString('en-BN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
     document.getElementById('efResultSub').textContent = `$ ${salary.toLocaleString('en-BN')} × ${months} bulan`;
     document.getElementById('efResult').style.display = 'block';
   }
@@ -2264,7 +2264,7 @@ function floor2(num){
     document.getElementById('targetGramVal').textContent = wholeGram.toLocaleString('en-MY');
     const bndEquiv = (wholeGram * gapPrice) / rate;
     document.getElementById('targetGramSub').textContent =
-      `${wholeGram}g ≈ BND $${bndEquiv.toLocaleString('en-BN', { minimumFractionDigits: 0, maximumFractionDigits: 0 })}`;
+      `${wholeGram}g ≈ BND ${bndEquiv.toLocaleString('en-BN', { minimumFractionDigits: 0, maximumFractionDigits: 0 })}`;
 
     // Monthly breakdown
     let gramPerMonth = 0;
@@ -2325,7 +2325,6 @@ function floor2(num){
     document.getElementById('btnFirst').classList.toggle('active', type === 'first');
     document.getElementById('topupPgField').style.display = type === 'existing' ? 'block' : 'none';
     document.getElementById('topupIcField').style.display = type === 'first' ? 'block' : 'none';
-    document.getElementById('topupSaveRow').style.display = type === 'existing' ? 'flex' : 'none';
   }
 
   function calcTopupRM() {
@@ -2341,7 +2340,7 @@ function floor2(num){
       ? 'RM ' + Math.floor(rm).toLocaleString('en-MY')
       : '—';
     document.getElementById('topupRmNote').textContent =
-      `(BND$${bnd.toFixed(2)} − $${charge.toFixed(2)} caj) × ${rate.toFixed(3)}`;
+      `(BND ${bnd.toFixed(2)} − BND ${charge.toFixed(2)} caj) × ${rate.toFixed(3)}`;
     preview.style.display = rm > 0 ? 'block' : 'none';
   }
 
@@ -2356,18 +2355,16 @@ function floor2(num){
     const name = document.getElementById('topupName').value.trim();
     const pg = document.getElementById('topupPg').value.trim();
     const ic = document.getElementById('topupIc').value.trim();
-    const save = document.getElementById('topupSave').checked;
 
     if (!rm || rm <= 0) { alert('Sila masukkan jumlah RM yang ingin ditop up.'); return; }
     if (!name) { alert('Sila masukkan nama penuh anda.'); return; }
     if (topupType === 'existing' && !pg) { alert('Sila masukkan PG Code anda.'); return; }
     if (topupType === 'first' && !ic) { alert('Sila masukkan No. IC / Pasport anda.'); return; }
 
-    if (save) {
-      localStorage.setItem('topupDetails', JSON.stringify({ name, pg }));
-    } else {
-      localStorage.removeItem('topupDetails');
-    }
+    try {
+      const prev = JSON.parse(localStorage.getItem('topupDetails') || 'null') || {};
+      localStorage.setItem('topupDetails', JSON.stringify({ name, pg: pg || prev.pg || '' }));
+    } catch (e) {}
 
     const identifier = topupType === 'first' ? `No. IC / Pasport: ${ic}` : `PG Code: ${pg}`;
 
@@ -2670,11 +2667,10 @@ function floor2(num){
     }
 
     // Restore saved top up details
-    const saved = JSON.parse(localStorage.getItem('topupDetails') || 'null');
+    let saved = null; try { saved = JSON.parse(localStorage.getItem('topupDetails') || 'null'); } catch (e) {}
     if (saved) {
       if (saved.name) document.getElementById('topupName').value = saved.name;
       if (saved.pg) document.getElementById('topupPg').value = saved.pg;
-      document.getElementById('topupSave').checked = true;
     }
 
     // Show walkthrough on first visit (including topup link visitors)
@@ -2699,9 +2695,10 @@ function floor2(num){
       <div class="topup-card-title">💰 Langkah 1 — Jumlah Top Up</div>
 
       <div class="field">
-        <label>Berapa RM yang anda ingin top up?</label>
+        <label>Berapa <span style="background:var(--gold);color:#111;font-weight:700;padding:2px 8px;border-radius:6px;">RM</span> yang anda ingin top up?</label>
         <input type="number" id="topupRmInput" placeholder="Contoh: 300" min="1" step="1"/>
       </div>
+
 
       <div style="background:var(--card-deep);border:1px solid var(--border);border-radius:14px;padding:16px;margin-bottom:24px;">
         <div style="font-size:13px;color:var(--text);font-weight:600;margin-bottom:4px;">Tidak pasti jumlah RM?</div>
@@ -2746,12 +2743,6 @@ function floor2(num){
       </div>
 
       <!-- Save details toggle — existing customers only -->
-      <div id="topupSaveRow" style="display:flex;align-items:center;gap:10px;margin-bottom:20px;">
-        <input type="checkbox" id="topupSave" style="width:18px;height:18px;accent-color:var(--gold);cursor:pointer;flex-shrink:0;"/>
-        <label for="topupSave" style="font-size:12px;color:var(--muted);text-transform:none;letter-spacing:0;cursor:pointer;margin:0;">
-          Simpan nama &amp; PG Code di peranti ini untuk kali seterusnya
-        </label>
-      </div>
 
       <button class="btn-gold" onclick="submitTopUp()">📲 Hantar ke WASA →</button>
 
@@ -2759,7 +2750,7 @@ function floor2(num){
         <div style="font-size:20px;flex-shrink:0;">⚠️</div>
         <div style="font-size:12px;color:var(--muted);line-height:1.7;">
           <b style="color:var(--gold-dim);display:block;margin-bottom:4px;">Perhatian</b>
-          WASA hanya menerima pembayaran melalui <b style="color:var(--text);">bank BIBD</b> sahaja. Sebagai alternatif, anda juga boleh menggunakan <b style="color:var(--text);">CDM</b>.
+          WASA hanya menerima remittance melalui <b style="color:var(--text);">bank BIBD</b> sahaja. Sebagai alternatif, anda juga boleh menggunakan <b style="color:var(--text);">CDM</b>.
         </div>
       </div>
 
