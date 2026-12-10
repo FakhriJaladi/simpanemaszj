@@ -2338,7 +2338,7 @@ function floor2(num){
 
     const rm = (bnd - charge) * rate;
     document.getElementById('topupRmResult').textContent = rm > 0
-      ? 'RM ' + rm.toLocaleString('en-MY', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
+      ? 'RM ' + Math.floor(rm).toLocaleString('en-MY')
       : '—';
     document.getElementById('topupRmNote').textContent =
       `(BND$${bnd.toFixed(2)} − $${charge.toFixed(2)} caj) × ${rate.toFixed(3)}`;
@@ -2348,7 +2348,7 @@ function floor2(num){
   function useEstimatedRM() {
     const bnd = parseFloat(document.getElementById('topupBndInput').value);
     const rm = (bnd - CONFIG.remitCharge) * CONFIG.remitRate;
-    if (rm > 0) document.getElementById('topupRmInput').value = rm.toFixed(2);
+    if (rm > 0) document.getElementById('topupRmInput').value = Math.floor(rm);
   }
 
   function submitTopUp() {
@@ -2374,7 +2374,7 @@ function floor2(num){
     let msg = `Assalamualaikum/Hi, boleh tolong top up akaun GAP saya.\n\n`;
     msg += `Nama: ${name}\n`;
     msg += `${identifier}\n`;
-    msg += `Jumlah Top Up: RM ${rm.toLocaleString('en-MY', { maximumFractionDigits: 2 })}\n`;
+    msg += `Jumlah Top Up: RM ${Math.floor(rm).toLocaleString('en-MY')}\n`;
     msg += `\nTerima kasih!`;
 
     window.open(`https://wa.me/6737404040?text=${encodeURIComponent(msg)}`, '_blank');
@@ -2700,13 +2700,13 @@ function floor2(num){
 
       <div class="field">
         <label>Berapa RM yang anda ingin top up?</label>
-        <input type="number" id="topupRmInput" placeholder="Contoh: 300" min="1" step="any"/>
+        <input type="number" id="topupRmInput" placeholder="Contoh: 300" min="1" step="1"/>
       </div>
 
       <div style="background:var(--card-deep);border:1px solid var(--border);border-radius:14px;padding:16px;margin-bottom:24px;">
         <div style="font-size:13px;color:var(--text);font-weight:600;margin-bottom:4px;">Tidak pasti jumlah RM?</div>
         <div style="font-size:12px;color:var(--muted);line-height:1.6;margin-bottom:12px;">Masukkan jumlah BND yang anda ingin hantar, kami tunjukkan anggaran RM.</div>
-        <input type="number" id="topupBndInput" placeholder="Jumlah BND, contoh: 44" min="1" step="any" oninput="calcTopupRM()"/>
+        <div class="field" style="margin-bottom:0;"><input type="number" id="topupBndInput" placeholder="Jumlah BND, contoh: 44" min="1" step="1" oninput="calcTopupRM()"/></div>
         <div id="topupRmPreview" style="display:none;margin-top:14px;padding-top:14px;border-top:1px solid var(--border);">
           <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;">
             <div>
