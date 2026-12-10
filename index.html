@@ -2345,14 +2345,20 @@ function floor2(num){
     preview.style.display = rm > 0 ? 'block' : 'none';
   }
 
-  function submitTopUp() {
+  function useEstimatedRM() {
     const bnd = parseFloat(document.getElementById('topupBndInput').value);
+    const rm = (bnd - CONFIG.remitCharge) * CONFIG.remitRate;
+    if (rm > 0) document.getElementById('topupRmInput').value = Math.floor(rm);
+  }
+
+  function submitTopUp() {
+    const rm = parseFloat(document.getElementById('topupRmInput').value);
     const name = document.getElementById('topupName').value.trim();
     const pg = document.getElementById('topupPg').value.trim();
     const ic = document.getElementById('topupIc').value.trim();
     const save = document.getElementById('topupSave').checked;
 
-    if (!bnd || bnd <= 0) { alert('Sila masukkan jumlah BND yang ingin ditransfer.'); return; }
+    if (!rm || rm <= 0) { alert('Sila masukkan jumlah RM yang ingin ditop up.'); return; }
     if (!name) { alert('Sila masukkan nama penuh anda.'); return; }
     if (topupType === 'existing' && !pg) { alert('Sila masukkan PG Code anda.'); return; }
     if (topupType === 'first' && !ic) { alert('Sila masukkan No. IC / Pasport anda.'); return; }
@@ -2363,16 +2369,12 @@ function floor2(num){
       localStorage.removeItem('topupDetails');
     }
 
-    const rate = CONFIG.remitRate;
-    const charge = CONFIG.remitCharge;
-    const rm = (bnd - charge) * rate;
     const identifier = topupType === 'first' ? `No. IC / Pasport: ${ic}` : `PG Code: ${pg}`;
 
     let msg = `Assalamualaikum/Hi, boleh tolong top up akaun GAP saya.\n\n`;
     msg += `Nama: ${name}\n`;
     msg += `${identifier}\n`;
-    msg += `Jumlah Transfer: BND$${bnd.toFixed(2)}\n`;
-    msg += `Anggaran RM: RM ${rm > 0 ? rm.toLocaleString('en-MY', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : '—'}\n`;
+    msg += `Jumlah Top Up: RM ${rm.toLocaleString('en-MY', { maximumFractionDigits: 2 })}\n`;
     msg += `\nTerima kasih!`;
 
     window.open(`https://wa.me/6737404040?text=${encodeURIComponent(msg)}`, '_blank');
@@ -2694,17 +2696,21 @@ function floor2(num){
 
   <div class="topup-wrap">
     <div class="topup-card">
-      <div class="topup-card-title">🧮 Langkah 1 — Kira Jumlah RM</div>
+      <div class="topup-card-title">💰 Langkah 1 — Jumlah Top Up</div>
 
       <div class="field">
-        <label>Berapa BND yang anda ingin transfer?</label>
-        <input type="number" id="topupBndInput" placeholder="Contoh: 50" min="1" step="1" oninput="calcTopupRM()"/>
+        <label>Berapa RM yang anda ingin top up?</label>
+        <input type="number" id="topupRmInput" placeholder="Contoh: 300" min="1" step="1"/>
       </div>
 
-      <div id="topupRmPreview" style="display:none;background:linear-gradient(135deg,var(--card-grad-a),var(--card-grad-b));border:1px solid var(--gold-dim);border-radius:12px;padding:16px;margin-bottom:20px;text-align:center;">
-        <div style="font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--gold-dim);margin-bottom:8px;">Anggaran RM ke akaun GAP</div>
-        <div style="font-family:'Cormorant Garamond',serif;font-size:36px;color:var(--gold-light);" id="topupRmResult">—</div>
-        <div style="font-size:11px;color:var(--muted);margin-top:6px;" id="topupRmNote">—</div>
+      <div style="border:1px dashed var(--gold-dim);border-radius:12px;padding:14px;margin-bottom:20px;">
+        <div style="font-size:12px;color:var(--muted);margin-bottom:8px;">Tidak pasti? Masukkan jumlah BND yang ingin anda hantar untuk lihat anggaran RM.</div>
+        <input type="number" id="topupBndInput" placeholder="Contoh: BND 50" min="1" step="1" oninput="calcTopupRM()"/>
+        <div id="topupRmPreview" style="display:none;margin-top:12px;text-align:center;">
+          <div style="font-family:'Cormorant Garamond',serif;font-size:30px;color:var(--gold-light);" id="topupRmResult">—</div>
+          <div style="font-size:11px;color:var(--muted);margin-top:4px;" id="topupRmNote">—</div>
+          <button type="button" onclick="useEstimatedRM()" style="margin-top:10px;background:none;border:1px solid var(--gold-dim);color:var(--gold-light);border-radius:8px;padding:8px 14px;cursor:pointer;font-size:12px;">Guna jumlah ini</button>
+        </div>
       </div>
 
       <div class="topup-card-title" style="margin-top:4px;">📋 Langkah 2 — Maklumat Top Up</div>
@@ -2752,7 +2758,7 @@ function floor2(num){
       </div>
 
       <div class="topup-disclaimer">
-        Jumlah RM adalah anggaran sahaja. WASA akan sahkan jumlah tepat berdasarkan kadar semasa.
+        Anggaran RM daripada BND adalah panduan sahaja. WASA akan mengira dan mengesahkan jumlah BND yang perlu dihantar berdasarkan kadar semasa.
       </div>
     </div>
   </div>
@@ -2802,7 +2808,7 @@ function floor2(num){
     </div>
 
     <div style="text-align:center;padding:24px 0 8px;font-size:12px;color:var(--muted);line-height:1.7;">
-      Ingin berkongsi pengalaman anda?<br/>Hubungi Fakhri untuk menambah testimoni anda di sini.
+      Ingin berkongsi pengalaman anda?<br/>Hubungi Zaimah untuk menambah testimoni anda di sini.
     </div>
   </div>
 </div>
